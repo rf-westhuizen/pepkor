@@ -1,15 +1,15 @@
-import '../../../../core/network/api_client.dart';
-import '../../../../core/network/api_exception.dart';
+﻿import '../../../../core/network/api_exception.dart';
+import '../../../../core/network/http_api_client.dart';
 import '../../domain/basket_state.dart';
 import '../../domain/item_service.dart';
 
 /// Looks up items from the remote Windows API.
 ///
-/// Used when [useWindowsApi] is true.
+/// Chosen when bootstrap backend mode is windowsApi.
 class WindowsItemService implements ItemService {
   WindowsItemService(this._apiClient);
 
-  final ApiClient _apiClient;
+  final HttpApiClient _apiClient;
 
   @override
   Future<BasketLine?> lookupSku(String sku) async {

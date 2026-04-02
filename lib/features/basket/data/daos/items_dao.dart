@@ -12,7 +12,7 @@ class ItemsDao extends DatabaseAccessor<LocalDb> with _$ItemsDaoMixin {
 
   /// Look up a clothing item by its SKU / barcode.
   ///
-  /// Returns `null` if no product matches — the ViewModel
+  /// Returns `null` if no product matches - the ViewModel
   /// decides how to handle that (show error state).
   Future<Item?> findBySku(String sku) async {
     return (select(items)..where((i) => i.sku.equals(sku)))

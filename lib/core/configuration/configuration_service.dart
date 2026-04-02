@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -23,7 +23,6 @@ class ConfigurationException implements Exception {
 /// - Environment variables (required/fallback values)
 /// - Optional listener HTTP bootstrap call (best effort)
 class ConfigurationService {
-
   ConfigurationService({
     required LocalDb localDb,
     http.Client? httpClient,
@@ -33,15 +32,10 @@ class ConfigurationService {
   final LocalDb _localDb;
   final http.Client _httpClient;
 
-
-  // Windows API config
-  /// We will either get this from the Postgres DB or directly from the Windows API
   static const _defaultApiBaseUrl = 'http://192.168.1.100:5000/api';
   static const _defaultStoreId = 'PEPKOR-STORE-01';
 
   Future<AppConfig> load() async {
-    /// NOTE: getting all required variables below are needed throughout the application
-
     final activeCashierCount = await _readActiveCashierCount();
     if (activeCashierCount <= 0) {
       throw const ConfigurationException(
@@ -64,9 +58,13 @@ class ConfigurationService {
     final remoteApiKey = remoteBootstrap?['apiKey']?.toString();
     final remoteStoreId = remoteBootstrap?['storeId']?.toString();
 
+    final backendMode = _resolveBackendMode(
+      envMode: env['PEPKOR_BACKEND_MODE'],
+      remoteMode: remoteBootstrap?['backendMode']?.toString(),
+    );
 
-    /// NOTE: The above is just placeholder data, same for the AppConfig class
     final config = AppConfig(
+      backendMode: backendMode,
       apiBaseUrl: remoteApiBaseUrl?.trim().isNotEmpty == true
           ? remoteApiBaseUrl!
           : apiBaseUrl,
@@ -90,6 +88,27 @@ class ConfigurationService {
     }
 
     return config;
+  }
+
+  BackendMode _resolveBackendMode({
+    required String? envMode,
+    required String? remoteMode,
+  }) {
+    final raw = (envMode ?? remoteMode ?? 'offline').trim().toLowerCase();
+
+    switch (raw) {
+      case 'online':
+      case 'windows':
+      case 'windowsapi':
+      case 'windows_api':
+      case 'api':
+      case 'remote':
+        return BackendMode.online;
+      case 'offline':
+      case 'local':
+      default:
+        return BackendMode.offline;
+    }
   }
 
   Future<int> _readActiveCashierCount() async {

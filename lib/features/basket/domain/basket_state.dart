@@ -2,7 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'basket_state.freezed.dart';
 
-/// A single line in the basket — one clothing item.
+/// A single line in the basket - one clothing item.
 @freezed
 abstract class BasketLine with _$BasketLine {
   const factory BasketLine({
@@ -44,7 +44,7 @@ abstract class BasketState with _$BasketState {
     required int itemCount,
   }) = BasketStateCheckedOut;
 
-  /// Transient error — e.g. "SKU not found".
+  /// Transient error - e.g. "SKU not found".
   const factory BasketState.error({
     required String message,
     required List<BasketLine> lines,

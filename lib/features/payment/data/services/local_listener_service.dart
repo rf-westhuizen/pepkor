@@ -1,10 +1,10 @@
-import '../../../../core/network/listener_api_client.dart';
+﻿import '../../../../core/network/http_api_client.dart';
 import '../../domain/listener_service.dart';
 
 class LocalListenerService implements ListenerService {
   LocalListenerService(this._apiClient);
 
-  final ListenerApiClient _apiClient;
+  final HttpApiClient _apiClient;
 
   @override
   Future<Map<String, dynamic>> performSale({
@@ -17,6 +17,7 @@ class LocalListenerService implements ListenerService {
         'transactionId': transactionId,
         'amount': amount,
       },
+      includeApiKey: true,
     );
   }
 
@@ -31,6 +32,7 @@ class LocalListenerService implements ListenerService {
         'transactionId': transactionId,
         'amount': amount,
       },
+      includeApiKey: true,
     );
   }
 
@@ -38,16 +40,20 @@ class LocalListenerService implements ListenerService {
   Future<Map<String, dynamic>> performPrint({
     required List<Map<String, dynamic>> printLines,
   }) {
-    return _apiClient.post('perform_print', body: printLines);
+    return _apiClient.post(
+      'perform_print',
+      body: printLines,
+      includeApiKey: true,
+    );
   }
 
   @override
   Future<Map<String, dynamic>> performSettlement() {
-    return _apiClient.get('performSettlement');
+    return _apiClient.get('performSettlement', includeApiKey: true);
   }
 
   @override
   Future<Map<String, dynamic>> reprintLastReceipt() {
-    return _apiClient.get('reprint_last_rcpt');
+    return _apiClient.get('reprint_last_rcpt', includeApiKey: true);
   }
 }

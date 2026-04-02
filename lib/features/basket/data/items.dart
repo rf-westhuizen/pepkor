@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 
-/// Product catalog table — clothing items sold at Pep stores.
+/// Product catalog table - clothing items sold at Pep stores.
 class Items extends Table {
   @override
   String get tableName => 'items';

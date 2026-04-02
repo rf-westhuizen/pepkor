@@ -1,10 +1,10 @@
-import '../../domain/auth_service.dart';
+﻿import '../../domain/auth_service.dart';
 import '../../domain/auth_state.dart';
 import '../daos/cashiers_dao.dart';
 
-/// Authenticates against the local SQLite cashiers table.
-class LocalAuthService implements AuthService {
-  LocalAuthService(this._cashiersDao);
+/// Authenticates against the offline SQLite cashiers table.
+class OfflineAuthService implements AuthService {
+  OfflineAuthService(this._cashiersDao);
 
   final CashiersDao _cashiersDao;
   AuthState _currentState = const AuthState.initial();
@@ -38,7 +38,7 @@ class LocalAuthService implements AuthService {
       );
       return _currentState;
     } catch (e) {
-      _currentState = AuthState.error('Local auth error: $e');
+      _currentState = AuthState.error('Offline auth error: $e');
       return _currentState;
     }
   }

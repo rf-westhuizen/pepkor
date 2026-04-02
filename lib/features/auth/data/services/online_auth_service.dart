@@ -1,13 +1,13 @@
+﻿import '../../../../core/network/api_exception.dart';
+import '../../../../core/network/http_api_client.dart';
 import '../../domain/auth_service.dart';
 import '../../domain/auth_state.dart';
-import '../../../../core/network/api_client.dart';
-import '../../../../core/network/api_exception.dart';
 
-/// Authenticates against the remote Windows API.
-class WindowsAuthService implements AuthService {
-  WindowsAuthService(this._apiClient);
+/// Authenticates against the online API.
+class OnlineAuthService implements AuthService {
+  OnlineAuthService(this._apiClient);
 
-  final ApiClient _apiClient;
+  final HttpApiClient _apiClient;
   AuthState _currentState = const AuthState.initial();
 
   @override

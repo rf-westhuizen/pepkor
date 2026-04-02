@@ -1,21 +1,19 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/configuration/app_config.dart';
 import '../../../core/configuration/providers/app_configuration_providers.dart';
 import '../../../core/database/local_db.dart';
-import '../../../core/network/api_client.dart';
+import '../../../core/network/http_api_client.dart';
 import '../data/daos/cashiers_dao.dart';
-import '../data/services/local_auth_service.dart';
-import '../data/services/windows_auth_service.dart';
+import '../data/services/offline_auth_service.dart';
+import '../data/services/online_auth_service.dart';
 import '../domain/auth_service.dart';
 import '../domain/auth_state.dart';
 import '../presentation/auth_view_model.dart';
 
-// TODO: This boolean should be updated as one of the appConfig variables
-const bool useWindowsApi = false;
-
-final apiClientProvider = Provider<ApiClient>((ref) {
+final apiClientProvider = Provider<HttpApiClient>((ref) {
   final config = ref.watch(appConfigProvider);
-  final client = ApiClient(baseUrl: config.apiBaseUrl);
+  final client = HttpApiClient(baseUrl: config.apiBaseUrl);
   ref.onDispose(client.dispose);
   return client;
 });
@@ -28,13 +26,19 @@ final cashiersDaoProvider = Provider<CashiersDao>((ref) {
   return CashiersDao(ref.watch(localDbProvider));
 });
 
-
-// TODO: This is the magic where we swap between local 'offline' or remote 'online'
+/// App-wide backend mode comes from bootstrap configuration.
+///
+/// - [BackendMode.offline] -> OfflineAuthService (SQLite)
+/// - [BackendMode.online] -> OnlineAuthService (HTTP)
 final authServiceProvider = Provider<AuthService>((ref) {
-  if (useWindowsApi) {
-    return WindowsAuthService(ref.watch(apiClientProvider));
+  final backendMode = ref.watch(appConfigProvider).backendMode;
+
+  switch (backendMode) {
+    case BackendMode.online:
+      return OnlineAuthService(ref.watch(apiClientProvider));
+    case BackendMode.offline:
+      return OfflineAuthService(ref.watch(cashiersDaoProvider));
   }
-  return LocalAuthService(ref.watch(cashiersDaoProvider));
 });
 
 final authViewModelProvider =

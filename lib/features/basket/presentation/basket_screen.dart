@@ -5,7 +5,7 @@ import '../../auth/providers/auth_providers.dart';
 import '../domain/basket_state.dart';
 import '../providers/basket_providers.dart';
 
-/// Main basket screen — shown after login.
+/// Main basket screen - shown after login.
 class BasketScreen extends ConsumerWidget {
   const BasketScreen({
     super.key,
@@ -34,7 +34,7 @@ class BasketScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Basket — $cashierName : $cashierId'),
+        title: Text('Basket - $cashierName : $cashierId'),
         actions: [
           IconButton(
             icon: const Icon(Icons.delete_outline_rounded),
@@ -123,7 +123,7 @@ class BasketScreen extends ConsumerWidget {
                         )),
                 const SizedBox(height: 8),
                 Text(
-                  '$itemCount item${itemCount > 1 ? 's' : ''} — '
+                  '$itemCount item${itemCount > 1 ? 's' : ''} - '
                   'R ${grandTotal.toStringAsFixed(2)}',
                   style: const TextStyle(
                       color: Color(0xFF9A9BAF), fontSize: 15),
@@ -205,7 +205,7 @@ class BasketScreen extends ConsumerWidget {
   }
 }
 
-// ── Basket Line Card (clothing) ───────────────────────────────────
+// Basket Line Card (clothing)
 
 class _BasketLineCard extends StatelessWidget {
   const _BasketLineCard({required this.line, required this.onDelete});
@@ -232,7 +232,7 @@ class _BasketLineCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // ── SKU badge ───────────────────────────────
+          // SKU badge
           Container(
             width: 44,
             height: 44,
@@ -252,7 +252,7 @@ class _BasketLineCard extends StatelessWidget {
           ),
           const SizedBox(width: 12),
 
-          // ── Details ─────────────────────────────────
+          // Details
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -264,13 +264,13 @@ class _BasketLineCard extends StatelessWidget {
                         color: Color(0xFF1B3A4B))),
                 const SizedBox(height: 3),
                 Text(
-                  '${line.colour} · Size ${line.size}',
+                  '${line.colour} - Size ${line.size}',
                   style: const TextStyle(
                       color: Color(0xFF9A9BAF), fontSize: 12),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'R ${line.unitPrice.toStringAsFixed(2)} × ${line.quantity}',
+                  'R ${line.unitPrice.toStringAsFixed(2)} x ${line.quantity}',
                   style: const TextStyle(
                       color: Color(0xFFB0B3C5), fontSize: 11),
                 ),
@@ -278,7 +278,7 @@ class _BasketLineCard extends StatelessWidget {
             ),
           ),
 
-          // ── Line total ──────────────────────────────
+          // Line total
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -298,7 +298,7 @@ class _BasketLineCard extends StatelessWidget {
           ),
           const SizedBox(width: 8),
 
-          // ── Delete button ───────────────────────────
+          // Delete button
           IconButton(
             icon: const Icon(Icons.close_rounded, size: 18),
             color: const Color(0xFFD9534F),
@@ -312,7 +312,7 @@ class _BasketLineCard extends StatelessWidget {
   }
 }
 
-// ── Totals Bar ────────────────────────────────────────────────────
+// Totals Bar
 
 class _TotalsBar extends StatelessWidget {
   const _TotalsBar({
@@ -400,7 +400,7 @@ class _TotalsBar extends StatelessWidget {
   }
 }
 
-// ── Add Item Dialog ───────────────────────────────────────────────
+// Add Item Dialog
 
 class _AddItemDialog extends ConsumerStatefulWidget {
   const _AddItemDialog();

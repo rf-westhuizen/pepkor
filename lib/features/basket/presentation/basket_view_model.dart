@@ -1,27 +1,26 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../payment/providers/payment_providers.dart';
 import '../domain/basket_state.dart';
 import '../domain/item_service.dart';
 import '../providers/basket_providers.dart';
-import '../../payment/providers/payment_providers.dart';
 
-/// Manages the basket state — scan items, update quantities, checkout.
+/// Manages the basket state - scan items, update quantities, checkout.
 ///
 /// Depends on [ItemService] (the interface), not on a concrete
-/// DAO or API client. The provider decides which implementation
-/// runs based on the [useWindowsApi] flag — the ViewModel doesn't
-/// know or care where the data comes from.
+/// DAO or API client. The provider resolves the active implementation
+/// from app bootstrap configuration.
 class BasketViewModel extends Notifier<BasketState> {
   late final ItemService _itemService;
   static const _uuid = Uuid();
 
-  /// Working copy of basket lines — mutated then snapshot into state.
+  /// Working copy of basket lines - mutated then snapshot into state.
   final List<BasketLine> _lines = [];
 
   @override
   BasketState build() {
-    // Resolve the interface — could be local SQLite or Windows API.
+    // Resolve the interface - could be local SQLite or Windows API.
     _itemService = ref.watch(itemServiceProvider);
     return const BasketState.empty();
   }
@@ -41,17 +40,14 @@ class BasketViewModel extends Notifier<BasketState> {
       return;
     }
 
-    // Check if this SKU is already in the basket.
     final existingIndex = _lines.indexWhere((l) => l.sku == sku);
 
     if (existingIndex >= 0) {
-      // Increment quantity on existing line.
       final existing = _lines[existingIndex];
       _lines[existingIndex] = existing.copyWith(
         quantity: existing.quantity + 1,
       );
     } else {
-      // Add new line.
       _lines.add(line);
     }
 

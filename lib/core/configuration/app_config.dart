@@ -1,5 +1,11 @@
+﻿enum BackendMode {
+  offline,
+  online,
+}
+
 class AppConfig {
   const AppConfig({
+    required this.backendMode,
     required this.apiBaseUrl,
     required this.listenerHost,
     required this.listenerPort,
@@ -9,6 +15,7 @@ class AppConfig {
     this.apiKey,
   });
 
+  final BackendMode backendMode;
   final String apiBaseUrl;
   final String listenerHost;
   final int listenerPort;
@@ -24,4 +31,3 @@ class AppConfig {
       storeId.isNotEmpty &&
       activeCashierCount > 0;
 }
-

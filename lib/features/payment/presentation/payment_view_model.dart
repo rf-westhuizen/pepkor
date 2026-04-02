@@ -1,6 +1,6 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/listener_api_client.dart';
+import '../../../core/network/api_exception.dart';
 import '../domain/payment_state.dart';
 import '../providers/payment_providers.dart';
 
@@ -34,7 +34,7 @@ class PaymentViewModel extends Notifier<PaymentState> {
           raw: result,
         );
       }
-    } on ListenerApiException catch (e) {
+    } on ApiException catch (e) {
       state = PaymentState.failure(
         message: e.message,
         raw: e.data is Map<String, dynamic> ? e.data as Map<String, dynamic> : null,
@@ -54,7 +54,7 @@ class PaymentViewModel extends Notifier<PaymentState> {
         tranNr: result['tranNr']?.toString(),
         raw: result,
       );
-    } on ListenerApiException catch (e) {
+    } on ApiException catch (e) {
       state = PaymentState.failure(
         message: e.message,
         raw: e.data is Map<String, dynamic> ? e.data as Map<String, dynamic> : null,
@@ -74,7 +74,7 @@ class PaymentViewModel extends Notifier<PaymentState> {
         tranNr: result['tranNr']?.toString(),
         raw: result,
       );
-    } on ListenerApiException catch (e) {
+    } on ApiException catch (e) {
       state = PaymentState.failure(
         message: e.message,
         raw: e.data is Map<String, dynamic> ? e.data as Map<String, dynamic> : null,
@@ -86,3 +86,5 @@ class PaymentViewModel extends Notifier<PaymentState> {
 
   void reset() => state = const PaymentState.idle();
 }
+
+

@@ -1,10 +1,10 @@
-import '../../domain/basket_state.dart';
+﻿import '../../domain/basket_state.dart';
 import '../../domain/item_service.dart';
 import '../daos/items_dao.dart';
 
 /// Looks up items from the local SQLite database.
 ///
-/// Used when [useWindowsApi] is false.
+/// Chosen when bootstrap backend mode is local.
 class LocalItemService implements ItemService {
   LocalItemService(this._itemsDao);
 

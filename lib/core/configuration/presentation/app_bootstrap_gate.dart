@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../features/auth/presentation/auth_gate.dart';
@@ -16,7 +16,7 @@ class AppBootstrapGate extends ConsumerWidget {
       error: (error, _) => _BootstrapErrorView(
         message: error.toString(),
         onRetry: () {
-          ref.read(appConfigurationProvider.notifier).reload();
+          ref.invalidate(appConfigurationProvider);
         },
       ),
       data: (_) => const AuthGate(),
@@ -91,3 +91,4 @@ class _BootstrapErrorView extends StatelessWidget {
     );
   }
 }
+
