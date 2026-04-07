@@ -22,6 +22,8 @@ part 'local_db.g.dart';
   tables: [Cashiers, Items],
   daos: [CashiersDao, ItemsDao],
 )
+
+// TODO: import azure_db and expose a class instance to our postgres database
 class LocalDb extends _$LocalDb {
   LocalDb._() : super(_openConnection());
 

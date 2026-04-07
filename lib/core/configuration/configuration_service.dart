@@ -161,6 +161,7 @@ class ConfigurationService {
     }
   }
 
+  // Test if the Windows API is running and responding
   Future<bool> _isListenerReachable({
     required String host,
     required int port,

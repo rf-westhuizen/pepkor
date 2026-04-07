@@ -3,6 +3,7 @@
   online,
 }
 
+// All the variables needed at startup: before the login_screen is shown
 class AppConfig {
   const AppConfig({
     required this.backendMode,

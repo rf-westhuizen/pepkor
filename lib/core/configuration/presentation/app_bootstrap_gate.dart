@@ -36,7 +36,7 @@ class _BootstrapLoadingView extends StatelessWidget {
           children: [
             CircularProgressIndicator(),
             SizedBox(height: 12),
-            Text('Loading configuration...'),
+            Text('Loading App configuration...'),
           ],
         ),
       ),
